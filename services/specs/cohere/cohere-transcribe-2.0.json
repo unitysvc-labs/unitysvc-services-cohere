@@ -1,0 +1,32 @@
+{
+  "parameters": {
+    "api_base_url": "https://api.cohere.ai",
+    "capabilities": [
+      "speech-to-text"
+    ],
+    "description": "Cohere Transcribe 2.0 audio transcription model.\n\nPricing — usage is billed by Cohere directly.",
+    "details": {
+      "context_length": null,
+      "parameter_count": null
+    },
+    "display_name": "Cohere Transcribe 2.0",
+    "env_api_key_name": "COHERE_API_KEY",
+    "is_image_embedding": false,
+    "is_transcription": true,
+    "list_price": {
+      "description": "Free (BYOK)",
+      "price": "0",
+      "type": "constant"
+    },
+    "offering_name": "cohere-transcribe-2.0",
+    "payout_price": {
+      "description": "Free (BYOK)",
+      "price": "0",
+      "type": "constant"
+    },
+    "pricing_note": null,
+    "provider_display_name": "Cohere",
+    "service_type": "llm",
+    "status": "ready"
+  }
+}
