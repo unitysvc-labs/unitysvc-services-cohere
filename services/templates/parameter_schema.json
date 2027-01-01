@@ -1,0 +1,95 @@
+{
+  "properties": {
+    "api_base_url": {
+      "default": "https://api.cohere.ai",
+      "type": "string"
+    },
+    "capabilities": {
+      "default": [],
+      "type": "array"
+    },
+    "description": {
+      "default": "",
+      "type": "string"
+    },
+    "details": {
+      "default": {
+        "context_length": null,
+        "parameter_count": null
+      },
+      "type": "object"
+    },
+    "display_name": {
+      "default": "Command A 03 2025",
+      "type": "string"
+    },
+    "env_api_key_name": {
+      "default": "COHERE_API_KEY",
+      "pattern": "^[A-Z_][A-Z0-9_]*$",
+      "type": "string"
+    },
+    "is_image_embedding": {
+      "default": false,
+      "type": "boolean"
+    },
+    "is_transcription": {
+      "default": false,
+      "type": "boolean"
+    },
+    "list_price": {
+      "default": {
+        "description": "Free (BYOK)",
+        "price": "0",
+        "type": "constant"
+      },
+      "type": "object"
+    },
+    "offering_name": {
+      "default": "command-a-03-2025",
+      "type": "string"
+    },
+    "payout_price": {
+      "default": {
+        "description": "Free (BYOK)",
+        "price": "0",
+        "type": "constant"
+      },
+      "type": "object"
+    },
+    "pricing_note": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provider_display_name": {
+      "default": "Cohere",
+      "type": "string"
+    },
+    "provider_name": {
+      "default": "cohere",
+      "type": "string"
+    },
+    "service_name": {
+      "default": "cohere/command-a-03-2025",
+      "type": "string"
+    },
+    "service_type": {
+      "default": "llm",
+      "enum": [
+        "llm"
+      ],
+      "type": "string"
+    },
+    "status": {
+      "default": "ready",
+      "type": "string"
+    },
+    "supports_tool_calling": {
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "type": "object"
+}
