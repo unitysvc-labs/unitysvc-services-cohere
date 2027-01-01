@@ -17,8 +17,8 @@
 {%- set is_chat = service_type == 'llm' and not is_transcription | default(false) and not is_image_embedding | default(false) %}
 {%- set _base = description | default(display_name ~ ' — a ' ~ service_type ~ ' model served by ' ~ provider_display_name, true) %}
 {%- set _dual = ' — callable in both OpenAI and Anthropic API styles through the UnitySVC gateway.' %}
-{%- set _brief = (_base ~ _dual) if ((_base | length) + (_dual | length) < 195) else _base %}
-{%- set _ctx = ' with a ' ~ details.context_length ~ '-token context window' if details.context_length else '' %}
+{%- set _brief = (_base ~ _dual) if ((_base ~ _dual) | length < 195) else _base %}
+{%- set _ctx = ' with a ' ~ details.context_length ~ '-token context window' if details.context_length | default(none) else '' %}
 {%- if is_chat %}
 {%- set _detail = display_name ~ ' is served by ' ~ provider_display_name ~ ' over an OpenAI-compatible API' ~ _ctx ~ '. Requests are proxied through the UnitySVC gateway and billed per token.' %}
 {%- set _howto = 'Reach it through the UnitySVC gateway with your own ' ~ provider_display_name ~ ' API key (the byok channel). See the code examples for both styles.' %}
@@ -40,8 +40,8 @@
 {#- Platform capability vocabulary (unitysvc docs/capabilities.yml) — what the
     caller GETS. The populator writes this into every param file; the map here
     is the fallback for a param file that predates it. -#}
-{%- set _cap = "speech-to-text" if is_transcription else ({"embedding": "embed"}.get(service_type, "chat")) %}
-  "capabilities": {{ capabilities | default([_cap]) | tojson }},
+{%- set _cap = "speech-to-text" if is_transcription else ("embed" if service_type == "embedding" else "chat") %}
+  "capabilities": {{ capabilities | default([_cap], true) | tojson }},
   "status": "{{ status | default('ready') }}",
   "currency": "USD",
 {#- No `tags` key. unitysvc#1962 closes the tag vocabulary (docs/tags.yml) and
@@ -78,8 +78,7 @@
     (R8); the llm_translator below exposes the OpenAI-compatible upstream in both
     dialects. Non-chat (embedding/transcription) models keep details as-is. #}
 {%- if is_chat %}
-{%- set _details = details.copy() %}
-{%- set _ = _details.update({"input_formats": ["openai", "anthropic"], "output_formats": ["openai_response", "anthropic_response"]}) %}
+{%- set _details = details | merge({"input_formats": ["openai", "anthropic"], "output_formats": ["openai_response", "anthropic_response"]}) %}
   "details": {{ _details | tojson }},
 {%- else %}
   "details": {{ details | tojson }},

@@ -34,5 +34,6 @@
     "provider_display_name": "Cohere",
     "service_type": "embedding",
     "status": "ready"
-  }
+  },
+  "template": "cohere-embedding"
 }
